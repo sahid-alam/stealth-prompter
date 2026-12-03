@@ -1,6 +1,6 @@
 # Stealth Prompter for Windows
 
-A floating teleprompter (WPF, .NET 8) whose window is excluded from screen capture. Port of `mac/Prompter.swift`.
+A floating teleprompter (WPF, .NET 8) whose window is excluded from screen capture. Port of the macOS app in `mac/Sources/`.
 
 Requires Windows 10 version 2004 (build 19041) or later. No NuGet packages.
 
