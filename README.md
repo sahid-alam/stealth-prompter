@@ -16,10 +16,28 @@ Available for **macOS 14+** (Apple Silicon and Intel) and **Windows 10 (2004) / 
 
 ## Download
 
-Get the latest build from [Releases](../../releases).
+Get the latest build from [Releases](../../releases/latest).
 
-- **macOS**: unzip and move **Stealth Prompter.app** to Applications. The app isn't notarized yet, so the first time, right-click it and choose **Open**. It lives in the menu bar (no Dock icon).
-- **Windows**: unzip and run **StealthPrompter.exe**. The app isn't code-signed yet, so SmartScreen may warn you: click **More info → Run anyway**. It lives in the system tray.
+### macOS: first launch
+
+Stealth Prompter isn't notarized by Apple yet, so macOS asks you to approve it **once**:
+
+1. Unzip the download and drag **Stealth Prompter.app** into **Applications**.
+2. Open it. macOS says it "can't be opened" or "could not verify" it. Click **Done** (not *Move to Trash*).
+3. Go to **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to *"Stealth Prompter" was blocked…*. Confirm with your password or Touch ID.
+4. Open the app again and click **Open Anyway**. After this it opens normally.
+
+On **macOS 14 Sonoma** you can instead right-click the app → **Open** → **Open**. Or, in Terminal:
+`xattr -dr com.apple.quarantine "/Applications/Stealth Prompter.app"`
+
+The app lives in the **menu bar** (top right), not the Dock.
+
+### Windows: first launch
+
+1. Right-click the zip → **Extract All**, then run **StealthPrompter.exe**.
+2. If *"Windows protected your PC"* appears, click **More info → Run anyway** (once).
+
+The app lives in the **system tray** (bottom right; check the **^** overflow).
 
 ## Shortcuts
 
