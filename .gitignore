@@ -1,0 +1,14 @@
+# macOS build output
+mac/Prompter.app
+mac/build/
+dist/
+*.dmg
+*.zip
+
+# Windows build output
+bin/
+obj/
+*.user
+.vs/
+
+.DS_Store
