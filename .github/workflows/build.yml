@@ -1,0 +1,77 @@
+# Builds and tests both apps on every push / PR.
+# Pushing a tag like v1.0.0 additionally creates a DRAFT GitHub Release with both downloads attached;
+# nothing is public until you press "Publish release" on GitHub.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal app + zip
+        run: ./mac/build.sh --release
+      - name: Self-test (speech matcher)
+        run: '"mac/build/Stealth Prompter.app/Contents/MacOS/StealthPrompter" --selftest'
+      - name: Check architectures and minimum macOS
+        run: |
+          BIN="mac/build/Stealth Prompter.app/Contents/MacOS/StealthPrompter"
+          lipo -info "$BIN"
+          otool -l "$BIN" | grep -A4 LC_BUILD_VERSION | grep minos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: dist/*.zip
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Self-test (speech matcher)
+        run: dotnet run --project windows/StealthPrompter.Tests -c Release
+      - name: Publish single-file exe
+        run: dotnet publish windows/StealthPrompter/StealthPrompter.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+      - name: Smoke test (launch for 8 s, must not crash)
+        run: |
+          $p = Start-Process -FilePath out/StealthPrompter.exe -PassThru
+          Start-Sleep -Seconds 8
+          if ($p.HasExited) { Write-Error "App exited early with code $($p.ExitCode)"; exit 1 }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "Still running after 8 s"
+      - name: Zip
+        run: |
+          $v = (Get-Content VERSION).Trim()
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path out/StealthPrompter.exe -DestinationPath "dist/StealthPrompter-Windows-$v.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --repo "$GITHUB_REPOSITORY" --draft --generate-notes --title "Stealth Prompter $GITHUB_REF_NAME"
