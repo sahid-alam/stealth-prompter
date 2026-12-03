@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms is used only for the tray NotifyIcon -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>StealthPrompter</AssemblyName>
+    <RootNamespace>StealthPrompter</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Version comes from the repo-root VERSION file, falling back to 1.0.0 -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <RepoVersionFile>$(MSBuildThisFileDirectory)..\..\VERSION</RepoVersionFile>
+    <Version Condition="Exists('$(RepoVersionFile)')">$([System.IO.File]::ReadAllText('$(RepoVersionFile)').Trim())</Version>
+  </PropertyGroup>
+
+  <!-- UseWindowsForms adds implicit usings that make Color/Brush/Point/Application ambiguous with WPF -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>

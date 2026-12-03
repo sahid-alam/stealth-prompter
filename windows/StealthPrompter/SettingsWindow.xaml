@@ -1,0 +1,33 @@
+<Window x:Class="StealthPrompter.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stealth Prompter Settings" Width="600" Height="720" MinWidth="520" MinHeight="520"
+        Background="#17181B" Foreground="#F2F2F4" FontFamily="Segoe UI" FontSize="13"
+        WindowStartupLocation="CenterScreen"
+        SourceInitialized="Window_SourceInitialized" Closed="Window_Closed">
+    <TabControl Margin="18">
+        <TabItem Header="Script">
+            <DockPanel x:Name="ScriptHost" LastChildFill="True"/>
+        </TabItem>
+        <TabItem Header="Text">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="TextHost" Margin="0,0,12,0"/>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Look">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="LookHost" Margin="0,0,12,0"/>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Window">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="WindowHost" Margin="0,0,12,0"/>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Playback">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="PlaybackHost" Margin="0,0,12,0"/>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>
