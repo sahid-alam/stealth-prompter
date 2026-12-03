@@ -72,7 +72,7 @@ public sealed class WinRtVoiceFollow : IVoiceFollow
             }
             r.HypothesisGenerated += (_, e) => Post(gen, () => Heard(e.Hypothesis.Text));
             r.ContinuousRecognitionSession.ResultGenerated += (_, e) => Post(gen, () => Heard(e.Result.Text));
-            r.ContinuousRecognitionSession.Completed += (_, e) => Post(gen, () => { _ = Completed(e.Status); });
+            r.ContinuousRecognitionSession.Completed += (sender, e) => Post(gen, () => { _ = Completed(e.Status); });
             rec = r;
             started = DateTime.UtcNow;
             await r.ContinuousRecognitionSession.StartAsync();
